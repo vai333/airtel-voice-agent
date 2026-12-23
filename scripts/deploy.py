@@ -71,10 +71,11 @@ def payload(e, broken):
                     "optimize_latency": True, "incremental_delay": 400,
                     "number_of_words_for_interruption": 1, "interruption_backoff_period": 100,
                     # Long silence limit: callers walk to the fiber box during the self-fix step.
-                    "hangup_after_silence": 45, "trigger_user_online_message_after": 20,
+                    "hangup_after_silence": 35, "trigger_user_online_message_after": 18,
                     "check_if_user_online": True, "check_user_online_message": "Take your time. I am still here.",
                     "hangup_after_LLMCall": True, "call_cancellation_prompt": HANGUP,
-                    "call_terminate": 600, "backchanneling": False, "ambient_noise": False,
+                    # Hard stop: no call can run or bill past 4 minutes. Longest full call so far: 111 s.
+                    "call_terminate": 240, "backchanneling": False, "ambient_noise": False,
                     "voicemail": False, "use_fillers": False,
                 },
             }],
