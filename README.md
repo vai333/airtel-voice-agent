@@ -10,6 +10,7 @@ Inbound voice agent (Bolna) for "my internet is not working" calls. Mesa School 
 |---|---|
 | `prompt/system_prompt.md` | System prompt |
 | `tools/*.json` | 4 API tools (class key replaced by a placeholder) |
+| [`Prompt_Tools_TestLog.pdf`](Prompt_Tools_TestLog.pdf) | Prompt, tool JSON and test log in one PDF |
 | [`Eval_Set.pdf`](Eval_Set.pdf) | Eval set: 25 test cases, rubric, results and call log |
 | `evals/eval_set.csv` | The same test cases and results as a table |
 | `web/` | Live demo site (3D mic, web call, balance), hosted on Vercel |
