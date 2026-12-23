@@ -7,7 +7,7 @@
     "properties": {
       "mobile": {
         "type": "string",
-        "description": "Caller's mobile number, digits separated by single spaces, copied exactly as heard, for example '9 1 0 0 0 0 0 2 0 4'. Do not count or judge the digits; this tool checks them."
+        "description": "Caller's mobile number as two halves of five digits, single digits with spaces and a hyphen between the halves, for example '9 1 0 0 0 - 0 0 2 0 4'. Copy the digits exactly as heard. Do not count or judge them; this tool checks them."
       },
       "account_last4": {
         "type": "string",
