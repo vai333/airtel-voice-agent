@@ -1,0 +1,107 @@
+"""Create or update the Bolna agent from prompt/ and tools/.
+
+  python3 scripts/deploy.py            # main agent
+  python3 scripts/deploy.py --broken   # copy with a wrong class key (scenario 10)
+
+Secrets come from .env (git-ignored) and are injected only at deploy time.
+"""
+import json, sys, urllib.error, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+API = "https://api.bolna.ai/v2/agent"
+WELCOME = ("Welcome to Airtel internet support. I am Maya. "
+           "May I have your 10-digit mobile number, please?")
+TOOL_ORDER = ["verify_account", "check_outage", "run_line_test", "raise_ticket", "transfer_call"]
+HANGUP = """Decide whether this phone call is complete.
+Answer yes ONLY if the assistant has already said "Thank you for calling Airtel" as a goodbye, or the caller clearly said goodbye.
+Answer no if the caller is trying a fix, looking for a number, waiting for a tool or a transfer, or has been asked a question that is not answered yet."""
+
+
+def env():
+    lines = (ROOT / ".env").read_text().splitlines()
+    return dict(l.split("=", 1) for l in lines if "=" in l and not l.startswith("#"))
+
+
+def api_tools(e, broken):
+    tools, params = [], {}
+    key = "Bearer wrong-key-for-test" if broken else f"Bearer {e['MESA_API_TOKEN']}"
+    for name in TOOL_ORDER:
+        t = json.loads((ROOT / "tools" / f"{name}.json").read_text())
+        v = t.pop("value")
+        if name == "transfer_call":
+            v["param"]["call_transfer_number"] = e["TRANSFER_NUMBER"]
+        else:
+            v["api_token"] = key
+        v["param"] = json.dumps(v["param"])
+        tools.append(t)
+        params[name] = v
+    return {"tools": tools, "tools_params": params}
+
+
+def payload(e, broken):
+    return {
+        "agent_config": {
+            "agent_name": "Airtel Internet Support" + (" - scenario 10 wrong key" if broken else ""),
+            "agent_type": "other",
+            "agent_welcome_message": WELCOME,
+            "webhook_url": None,
+            "tasks": [{
+                "task_type": "conversation",
+                "toolchain": {"execution": "parallel", "pipelines": [["transcriber", "llm", "synthesizer"]]},
+                "tools_config": {
+                    "input": {"provider": "plivo", "format": "wav"},
+                    "output": {"provider": "plivo", "format": "wav"},
+                    "transcriber": {"provider": "deepgram", "model": "nova-3", "language": "en",
+                                    "stream": True, "encoding": "linear16", "sampling_rate": 16000,
+                                    "endpointing": 250, "keywords": "Airtel,Xstream Fiber,broadband,router"},
+                    "llm_agent": {"agent_type": "simple_llm_agent", "agent_flow_type": "streaming",
+                                  "llm_config": {"provider": "openai", "family": "openai", "model": "gpt-4.1-mini",
+                                                 "agent_flow_type": "streaming", "temperature": 0.1,
+                                                 "max_tokens": 220, "request_json": False}},
+                    "synthesizer": {"provider": "elevenlabs", "stream": True, "caching": True,
+                                    "buffer_size": 120, "audio_format": "wav",
+                                    "provider_config": {"voice": "Monika Sogam - Professional Customer Care Agent",
+                                                        "voice_id": "ZUrEGyu8GFMwnHbvLhv2",
+                                                        "model": "eleven_flash_v2_5", "speed": 0.95,
+                                                        "temperature": 0.5, "similarity_boost": 0.75}},
+                    "api_tools": api_tools(e, broken),
+                },
+                "task_config": {
+                    "optimize_latency": True, "incremental_delay": 400,
+                    "number_of_words_for_interruption": 2, "interruption_backoff_period": 100,
+                    # Long silence limit: callers walk to the fiber box during the self-fix step.
+                    "hangup_after_silence": 45, "trigger_user_online_message_after": 20,
+                    "check_if_user_online": True, "check_user_online_message": "Take your time. I am still here.",
+                    "hangup_after_LLMCall": True, "call_cancellation_prompt": HANGUP,
+                    "call_terminate": 600, "backchanneling": False, "ambient_noise": False,
+                    "voicemail": False, "use_fillers": False,
+                },
+            }],
+        },
+        "agent_prompts": {"task_1": {"system_prompt": (ROOT / "prompt" / "system_prompt.md").read_text()}},
+    }
+
+
+def call(method, url, e, body=None):
+    r = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body else None,
+                               headers={"Authorization": f"Bearer {e['BOLNA_API_KEY']}",
+                                        "Content-Type": "application/json", "User-Agent": "deploy-script"})
+    try:
+        return json.load(urllib.request.urlopen(r, timeout=60))
+    except urllib.error.HTTPError as err:
+        sys.exit(f"{method} {url} -> {err.code}: {err.read().decode()[:1500]}")
+
+
+if __name__ == "__main__":
+    broken = "--broken" in sys.argv
+    e = env()
+    idf = ROOT / ("agent_id_broken.txt" if broken else "agent_id.txt")
+    if idf.exists():
+        aid = idf.read_text().strip()
+        call("PUT", f"{API}/{aid}", e, payload(e, broken))
+        print("updated", aid)
+    else:
+        aid = call("POST", API, e, payload(e, broken))["agent_id"]
+        idf.write_text(aid + "\n")
+        print("created", aid)

@@ -1,0 +1,60 @@
+{
+  "name": "raise_ticket",
+  "description": "Call this ONLY AFTER the caller says a clear YES to the ticket summary you read back. Use when the problem is unresolved after outage check, line test, and self-fix, or when the caller requests a technician or billing ticket. After calling, read the ticket_id slowly one character at a time.",
+  "pre_call_message": "I am raising a ticket for our technical team now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {
+        "type": "string",
+        "description": "Caller's 10-digit mobile number."
+      },
+      "issue": {
+        "type": "string",
+        "description": "Must be one of: no_internet, slow_speed, no_signal, billing, other.",
+        "enum": [
+          "no_internet",
+          "slow_speed",
+          "no_signal",
+          "billing",
+          "other"
+        ]
+      },
+      "priority": {
+        "type": "string",
+        "description": "P1, P2, or P3. Use recommended_priority from run_line_test if available, otherwise P3.",
+        "enum": [
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two sentences: what the caller reported and what troubleshooting was tried."
+      }
+    },
+    "required": [
+      "mobile",
+      "issue",
+      "priority",
+      "summary"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "mobile": "%(mobile)s",
+      "issue": "%(issue)s",
+      "priority": "%(priority)s",
+      "summary": "%(summary)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+    "api_token": "Bearer <CLASS_KEY>",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}
