@@ -11,11 +11,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.bolna.ai/v2/agent"
 WELCOME = ("Welcome to Airtel internet support. I am Maya. "
-           "May I have your 10-digit mobile number, please?")
-TOOL_ORDER = ["verify_account", "check_outage", "run_line_test", "raise_ticket", "transfer_call"]
+           "Please tell me your 10-digit mobile number, one digit at a time.")
+TOOL_ORDER = ["verify_account", "check_outage", "run_line_test", "raise_ticket"]
 HANGUP = """Decide whether this phone call is complete.
-Answer yes ONLY if the assistant has already said "Thank you for calling Airtel" as a goodbye, or the caller clearly said goodbye.
-Answer no if the caller is trying a fix, looking for a number, waiting for a tool or a transfer, or has been asked a question that is not answered yet."""
+Answer yes if the assistant has said "I am transferring your call", or has said "Thank you for calling Airtel" as a goodbye, or the caller clearly said goodbye.
+An offer such as "Would you like me to connect you to a human specialist?" is a question, not a transfer: answer no.
+Answer no if the caller is trying a fix, looking for a number, waiting for a tool, or has been asked a question that is not answered yet."""
 
 
 def env():
@@ -29,10 +30,7 @@ def api_tools(e, broken):
     for name in TOOL_ORDER:
         t = json.loads((ROOT / "tools" / f"{name}.json").read_text())
         v = t.pop("value")
-        if name == "transfer_call":
-            v["param"]["call_transfer_number"] = e["TRANSFER_NUMBER"]
-        else:
-            v["api_token"] = key
+        v["api_token"] = key
         v["param"] = json.dumps(v["param"])
         tools.append(t)
         params[name] = v
@@ -54,7 +52,7 @@ def payload(e, broken):
                     "output": {"provider": "plivo", "format": "wav"},
                     "transcriber": {"provider": "deepgram", "model": "nova-3", "language": "en",
                                     "stream": True, "encoding": "linear16", "sampling_rate": 16000,
-                                    "endpointing": 250, "keywords": "Airtel,Xstream Fiber,broadband,router"},
+                                    "endpointing": 450, "keywords": "Airtel,Xstream Fiber,broadband,router"},
                     "llm_agent": {"agent_type": "simple_llm_agent", "agent_flow_type": "streaming",
                                   "llm_config": {"provider": "openai", "family": "openai", "model": "gpt-4.1-mini",
                                                  "agent_flow_type": "streaming", "temperature": 0.1,
@@ -68,7 +66,7 @@ def payload(e, broken):
                     "api_tools": api_tools(e, broken),
                 },
                 "task_config": {
-                    "optimize_latency": True, "incremental_delay": 400,
+                    "optimize_latency": True, "incremental_delay": 800,
                     "number_of_words_for_interruption": 2, "interruption_backoff_period": 100,
                     # Long silence limit: callers walk to the fiber box during the self-fix step.
                     "hangup_after_silence": 45, "trigger_user_online_message_after": 20,

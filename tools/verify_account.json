@@ -1,13 +1,13 @@
 {
   "name": "verify_account",
-  "description": "Call this FIRST as soon as the caller provides their 10-digit mobile number (digits only, no +91) and the last 4 digits of their account number. Returns verification status, plan, data left, and pincode. If verified is false, ask for the last 4 digits again.",
+  "description": "Call this FIRST as soon as the caller provides their 10-digit mobile number (no +91) and the last 4 digits of their account number. Returns verification status, plan, data left, and pincode. If verified is false, ask for the last 4 digits again.",
   "pre_call_message": "Thank you. One moment while I check your account.",
   "parameters": {
     "type": "object",
     "properties": {
       "mobile": {
         "type": "string",
-        "description": "Caller's 10-digit mobile number, digits only (strip +91 or spaces)."
+        "description": "Caller's 10-digit mobile number without +91, digits separated by single spaces, for example '9 1 0 0 0 0 0 2 0 4'. Must be exactly the 10 digits you read back."
       },
       "account_last4": {
         "type": "string",

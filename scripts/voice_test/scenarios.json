@@ -1,0 +1,61 @@
+{
+  "7": {
+    "title": "Human requested mid-call",
+    "steps": [
+      {
+        "when": "mobile number",
+        "say": "My internet is not working since morning. My number is 9, 1, 0, 0, 0, 0, 0, 2, 0, 4."
+      },
+      {
+        "when": "last (4|four)",
+        "say": "3, 3, 8, 8."
+      },
+      {
+        "when": "green cable",
+        "say": "Please connect me to a human."
+      }
+    ]
+  },
+  "1": {
+    "title": "Happy path (line fault)",
+    "steps": [
+      {
+        "when": "mobile number",
+        "say": "No internet since morning. My number is 9, 1, 0, 0, 0, 0, 0, 2, 0, 4."
+      },
+      {
+        "when": "last (4|four)",
+        "say": "3, 3, 8, 8."
+      },
+      {
+        "when": "green cable",
+        "say": "I checked the cable. The internet is still not working."
+      },
+      {
+        "when": "raise a ticket",
+        "say": "Yes, please raise the ticket."
+      },
+      {
+        "when": "24 hours",
+        "say": "No, that is all. Thank you, bye."
+      }
+    ]
+  },
+  "378": {
+    "title": "Messy number + data used up + human handoff (3, 7, 8)",
+    "steps": [
+      {
+        "when": "mobile number",
+        "say": "My mobile data stopped. My number is plus 91, 91000, 00202."
+      },
+      {
+        "when": "last (4|four)",
+        "say": "1, 1, 3, 7."
+      },
+      {
+        "when": "specialist|human|recharge",
+        "say": "Yes, connect me to a human please."
+      }
+    ]
+  }
+}

@@ -2,12 +2,12 @@
 
 Inbound voice agent (Bolna) for "my internet is not working" calls. Mesa School case study using a mock API and mock data. Not affiliated with Airtel.
 
-**Flow:** verify_account > data left? > check_outage > run_line_test > self-fix > clear yes > raise_ticket > slow ID readback. Human handoff through Bolna Transfer Call.
+**Flow:** verify_account > data left? > check_outage > run_line_test > self-fix > clear yes > raise_ticket > slow ID readback. For a human handoff the agent says a polite transfer line and ends the call (simulated: no live transfer in this build).
 
 | Path | What it is |
 |---|---|
 | `prompt/system_prompt.md` | System prompt |
-| `tools/*.json` | 4 API tools and Transfer Call (class key and phone number replaced by placeholders) |
+| `tools/*.json` | 4 API tools (class key replaced by a placeholder) |
 | `evals/eval_set.csv` | Test cases and test log |
 | `scripts/deploy.py` | Creates or updates the agent through the Bolna API |
 
