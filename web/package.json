@@ -1,0 +1,1 @@
+{"name":"airtel-voice-agent-web","private":true,"type":"module","scripts":{"build":"esbuild src/main.js --bundle --minify --format=esm --target=es2020 --outfile=public/app.js"},"dependencies":{"@bolna/web-call":"^3.1.0","three":"^0.170.0"},"devDependencies":{"esbuild":"^0.24.0"}}

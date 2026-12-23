@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talk to Maya · Airtel internet support voice agent</title>
+<meta name="description" content="Call Maya, a voice agent that finds out why your internet is not working. Mesa School case study.">
+<meta name="theme-color" content="#030a07">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23061510'/%3E%3Crect x='11' y='5' width='10' height='15' rx='5' fill='%23e9b949'/%3E%3Cpath d='M8 15a8 8 0 0 0 16 0M16 23v4' stroke='%2378e6b4' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Saira:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
+<header>
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span>MAYA</span></a>
+  <div class="bal" id="bal" title="Bolna wallet balance"><span>Balance</span><b id="usd">$–.––</b></div>
+</header>
+<nav id="chap" aria-label="Sections"></nav>
+<main id="top">
+  <section data-name="Meet Maya"><div class="copy">
+    <h1 class="t" data-t="Internet down?|Talk to Maya."></h1>
+    <p>A voice agent that finds out why your Airtel internet stopped, and gives you one clear next step.</p>
+    <button class="orb js-call" type="button"><i></i><span>Start<br>the call</span></button>
+  </div><div class="hint" aria-hidden="true">Scroll</div></section>
+  <section data-name="She listens"><div class="copy">
+    <h2 class="t" data-t="She hears|every word."></h2>
+    <p>Say your number any way you like: plus nine one, double zero, triple zero. Talk over her, and she stops and listens.</p>
+  </div></section>
+  <section data-name="She checks"><div class="copy">
+    <h2 class="t" data-t="Four checks.|One answer."></h2>
+    <p>She verifies the account, looks for an outage, tests the line and raises a ticket. The ticket only goes in after you say yes.</p>
+  </div><div id="labels" aria-hidden="true"><span>Verify account</span><span>Check outage</span><span>Test line</span><span>Raise ticket</span></div></section>
+  <section data-name="Call now" id="call"><div class="desk">
+    <h2 class="t sm" data-t="Your line is open."></h2>
+    <fieldset id="who"><legend>1. Pick a test caller</legend></fieldset>
+    <div class="cue"><span>2. Tell her these</span><div id="cue"></div></div>
+    <div class="go"><button class="orb js-call" type="button"><i></i><span>Start<br>the call</span></button>
+      <div class="st"><b id="state" role="status">Ready when you are</b><span id="sub">Allow the microphone. Headphones work best.</span></div>
+      <button id="mute" type="button" hidden>Mute</button></div>
+    <div id="log" aria-live="polite" hidden></div>
+    <small>One call at a time, 4 minutes at most. Each call uses the balance above and is recorded for grading. Mesa School case study with mock data, not affiliated with Airtel. <a href="https://github.com/vai333/airtel-voice-agent">Project files</a></small>
+  </div></section>
+</main>
+<script type="module" src="/app.js"></script>
+</body></html>
