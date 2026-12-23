@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.bolna.ai/v2/agent"
-WELCOME = ("Welcome to Airtel internet support. I am Maya. "
-           "Please tell me your 10-digit mobile number, one digit at a time.")
+WELCOME = ("Hello! Welcome to Airtel internet support. This is Maya. "
+           "How can I help you today?")
 TOOL_ORDER = ["verify_account", "check_outage", "run_line_test", "raise_ticket"]
 HANGUP = """Decide whether this phone call is complete.
 Answer yes if the assistant has said "I am transferring your call", or has said "Thank you for calling Airtel" as a goodbye, or the caller clearly said goodbye.
@@ -50,9 +50,11 @@ def payload(e, broken):
                 "tools_config": {
                     "input": {"provider": "plivo", "format": "wav"},
                     "output": {"provider": "plivo", "format": "wav"},
-                    "transcriber": {"provider": "deepgram", "model": "nova-3", "language": "en",
+                    "transcriber": {"provider": "deepgram", "model": "flux-general-en", "language": "en",
                                     "stream": True, "encoding": "linear16", "sampling_rate": 16000,
-                                    "endpointing": 450, "keywords": "Airtel,Xstream Fiber,broadband,router"},
+                                    "endpointing": 450,
+                                    # Flux decides turn ends itself; patient settings so dictated numbers are not cut.
+                                    "eot_threshold": 0.8, "eot_timeout_ms": 2000, "keywords": "Airtel,Xstream Fiber,broadband,router"},
                     "llm_agent": {"agent_type": "simple_llm_agent", "agent_flow_type": "streaming",
                                   "llm_config": {"provider": "openai", "family": "openai", "model": "gpt-4.1-mini",
                                                  "agent_flow_type": "streaming", "temperature": 0.1,
@@ -66,8 +68,8 @@ def payload(e, broken):
                     "api_tools": api_tools(e, broken),
                 },
                 "task_config": {
-                    "optimize_latency": True, "incremental_delay": 800,
-                    "number_of_words_for_interruption": 2, "interruption_backoff_period": 100,
+                    "optimize_latency": True, "incremental_delay": 400,
+                    "number_of_words_for_interruption": 1, "interruption_backoff_period": 100,
                     # Long silence limit: callers walk to the fiber box during the self-fix step.
                     "hangup_after_silence": 45, "trigger_user_online_message_after": 20,
                     "check_if_user_online": True, "check_user_online_message": "Take your time. I am still here.",
