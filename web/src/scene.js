@@ -110,14 +110,14 @@ export function createScene(canvas, labels) {
 
   const comp = small ? null : new EffectComposer(gl), bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .42, .6, .82);
   if (comp) { comp.addPass(new RenderPass(scene, cam)); comp.addPass(bloom); comp.addPass(new OutputPass()); }
-  let W = 1, H = 1; const size = () => { W = innerWidth; H = canvas.clientHeight || innerHeight; const d = Math.min(devicePixelRatio, small ? 1.6 : 1.5); gl.setPixelRatio(d); gl.setSize(W, H, false); if (comp) { comp.setPixelRatio(d); comp.setSize(W, H); } cam.aspect = W / H; cam.updateProjectionMatrix(); back.material.uniforms.r.value = W / H; dustM.uniforms.px.value = d; };
+  let W = 1, H = 1; const size = () => { W = innerWidth; H = canvas.clientHeight || innerHeight; const d = Math.min(devicePixelRatio, small ? 1.4 : 1); gl.setPixelRatio(d); gl.setSize(W, H, false); if (comp) { comp.setPixelRatio(d); comp.setSize(W, H); } cam.aspect = W / H; cam.updateProjectionMatrix(); back.material.uniforms.r.value = W / H; dustM.uniforms.px.value = d; };
   addEventListener('resize', size); size();
 
   const A = new THREE.Color(), B = new THREE.Color(), v = new THREE.Vector3(), mouse = { x: 0, y: 0 }, st = { s: 0, m: [0, 0], vol: 0, live: 0, in: 0 };
   addEventListener('pointermove', e => { mouse.x = e.clientX / W - .5; mouse.y = e.clientY / H - .5; });
-  const api = { target: 0, volume: 0, live: false }, t0 = performance.now(); let last = t0;
+  const api = { target: 0, volume: 0, live: false }, t0 = performance.now(); let last = t0, prev = t0, slow = 0, lite = false;
   function frame(now) {
-    requestAnimationFrame(frame); if (document.hidden) return;
+    requestAnimationFrame(frame); if (document.hidden || now - last < (api.live ? 31 : 15)) return; // 60 fps, 30 fps on a call
     const dt = Math.min((now - last) / 1000, .05), t = calm ? 0 : (now - t0) / 1000, ease = calm ? 1 : 1 - Math.exp(-dt * 5); last = now;
     st.s = lerp(st.s, api.target, ease); st.vol = lerp(st.vol, api.volume, 1 - Math.exp(-dt * 14)); st.live = lerp(st.live, api.live ? 1 : 0, ease); st.in = calm ? 1 : lerp(st.in, 1, 1 - Math.exp(-dt * 1.5));
     st.m[0] = lerp(st.m[0], mouse.x, ease * .6); st.m[1] = lerp(st.m[1], mouse.y, ease * .6);
@@ -135,7 +135,9 @@ export function createScene(canvas, labels) {
     waveM.uniforms.t.value = t; waveM.uniforms.w.value = g('w'); waveM.uniforms.o.value = clamp(g('wave') + st.live * .4, 0, 1) * st.in; waveM.uniforms.amp.value = st.vol * 1.5; waveM.uniforms.x.value = x * .8; waveM.uniforms.y.value = y + (small ? .3 : .45) * g('s');
     const nd = clamp((g('node') - .55) / .45, 0, 1); links.visible = nd > .01; linkM.opacity = nd * .8;
     nodes.forEach((n, k) => { n.visible = nd > .01; const pulse = Math.max(0, Math.sin(t * 1.6 - k * .9)); n.material.opacity = nd; n.scale.setScalar(nd * (.85 + pulse * .45)); v.copy(n.position).project(cam); labels[k].style.opacity = nd; labels[k].style.transform = small ? `translate(${(v.x * .5 + .5) * W}px,${(-v.y * .5 + .5) * H + 12}px) translateX(-50%)` : `translate(${(v.x * .5 + .5) * W + 24}px,${(-v.y * .5 + .5) * H - 12}px)`; });
-    comp ? comp.render() : gl.render(scene, cam);
+    // Drop the glow pass for good if this computer cannot keep up.
+    slow = now - prev > 28 && !api.live ? slow + 1 : Math.max(0, slow - 1); prev = now; if (slow > 25) lite = true;
+    comp && !lite && !api.live ? comp.render() : gl.render(scene, cam);
   }
   const v2 = new THREE.Color(); requestAnimationFrame(frame); return api;
 }
