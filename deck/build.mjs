@@ -1,5 +1,5 @@
 // Builds Final_Pitch_deck.pdf. Paste the two links here, then: node deck/build.mjs
-const CALL_LINK = '';       // Bolna web-call link
+const CALL_LINK = 'https://vai333.github.io/airtel-voice-agent/'; // Bolna web-call link
 const RECORDING_LINK = '';  // 60-second call recording
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const here = import.meta.dirname, root = path.join(here, '..');

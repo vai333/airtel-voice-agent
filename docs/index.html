@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airtel Internet Support Voice Agent · Live demo</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Arial,sans-serif;background:#f6f5f1;color:#121416;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:56px 24px 64px}
+.k{font:700 13px Menlo,Consolas,monospace;color:#d6002a}h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:10px 0 14px}
+p{font-size:17px}.call{background:#fff;border-radius:14px;padding:28px;margin:28px 0;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.box{background:#fff;border-radius:14px;padding:22px 24px;margin-top:20px;overflow-x:auto}h2{font-size:19px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px 9px 0;border-top:1px solid #e8e8ea}th{border:0;color:#5a606c;font-size:13px}
+.m{font-family:Menlo,Consolas,monospace}small{display:block;color:#5a606c;margin-top:26px;font-size:13px}
+</style>
+</head>
+<body><main>
+<div class="k">LIVE DEMO · VOICE AI</div>
+<h1>Talk to Maya, the Airtel internet support agent</h1>
+<p>Say "my internet is not working" and use one of the test accounts below. Allow the microphone, and wear headphones if you can.</p>
+<div class="call">
+<bolna-widget agent-id="fc97c95c-93fd-498a-a4c2-c53ca5127c03" public-key="pk_9a9bfe2073fff5606858450dee0adb53" variant="card" heading="Talk to Maya" subheading="Airtel internet support" color="#d6002a"></bolna-widget>
+<span>One call at a time, 4 minutes at most.</span>
+</div>
+<div class="box"><h2>Test accounts (mock data)</h2>
+<table><tr><th>Caller</th><th>Mobile</th><th>Last 4</th><th>What happens</th></tr>
+<tr><td>Kiran</td><td class="m">9100000204</td><td class="m">3388</td><td>Line fault, self-fix, then a ticket</td></tr>
+<tr><td>Rohit</td><td class="m">9100000201</td><td class="m">4821</td><td>Area outage with a fix time</td></tr>
+<tr><td>Sneha</td><td class="m">9100000202</td><td class="m">1137</td><td>Data used up</td></tr></table></div>
+<small>Mesa School case study with a mock API and mock data. Not affiliated with or endorsed by Airtel. Calls are recorded for grading.</small>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+</body></html>

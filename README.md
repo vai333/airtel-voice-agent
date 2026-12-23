@@ -2,6 +2,8 @@
 
 Inbound voice agent (Bolna) for "my internet is not working" calls. Mesa School case study using a mock API and mock data. Not affiliated with Airtel.
 
+**Live demo:** https://vai333.github.io/airtel-voice-agent/ · **Pitch deck:** [Final_Pitch_deck.pdf](Final_Pitch_deck.pdf)
+
 **Flow:** verify_account > data left? > check_outage > run_line_test > self-fix > clear yes > raise_ticket > slow ID readback. For a human handoff the agent says a polite transfer line and ends the call (simulated: no live transfer in this build).
 
 | Path | What it is |
@@ -9,6 +11,8 @@ Inbound voice agent (Bolna) for "my internet is not working" calls. Mesa School 
 | `prompt/system_prompt.md` | System prompt |
 | `tools/*.json` | 4 API tools (class key replaced by a placeholder) |
 | `evals/eval_set.csv` | Test cases and test log |
+| `docs/index.html` | Web page that calls the agent |
+| `deck/` | Source of the pitch deck |
 | `scripts/deploy.py` | Creates or updates the agent through the Bolna API |
 
 **Stack:** Deepgram Flux, GPT-4.1, ElevenLabs Flash v2.5.
