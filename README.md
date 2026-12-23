@@ -11,6 +11,6 @@ Inbound voice agent (Bolna) for "my internet is not working" calls. Mesa School 
 | `evals/eval_set.csv` | Test cases and test log |
 | `scripts/deploy.py` | Creates or updates the agent through the Bolna API |
 
-**Stack:** Deepgram Flux, GPT-4.1 mini, ElevenLabs Flash v2.5.
+**Stack:** Deepgram Flux, GPT-4.1, ElevenLabs Flash v2.5.
 
 Copy `.env.example` to `.env`, fill it in, then run `python3 scripts/deploy.py`.

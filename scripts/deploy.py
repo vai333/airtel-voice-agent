@@ -56,7 +56,7 @@ def payload(e, broken):
                                     # Flux decides turn ends itself; patient settings so dictated numbers are not cut.
                                     "eot_threshold": 0.8, "eot_timeout_ms": 2000, "keywords": "Airtel,Xstream Fiber,broadband,router"},
                     "llm_agent": {"agent_type": "simple_llm_agent", "agent_flow_type": "streaming",
-                                  "llm_config": {"provider": "openai", "family": "openai", "model": "gpt-4.1-mini",
+                                  "llm_config": {"provider": "openai", "family": "openai", "model": "gpt-4.1",
                                                  "agent_flow_type": "streaming", "temperature": 0.1,
                                                  "max_tokens": 220, "request_json": False}},
                     "synthesizer": {"provider": "elevenlabs", "stream": True, "caching": True,
