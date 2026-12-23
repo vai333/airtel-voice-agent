@@ -10,11 +10,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.bolna.ai/v2/agent"
-WELCOME = ("Hello! Welcome to Airtel internet support. This is Maya. "
-           "How can I help you today?")
+WELCOME = ("Hello, नमस्ते! Welcome to Airtel internet support. This is Maya. "
+           "You can speak in English or Hindi. How can I help you today?")
 TOOL_ORDER = ["verify_account", "check_outage", "run_line_test", "raise_ticket"]
 HANGUP = """Decide whether this phone call is complete.
-Answer yes if the assistant has said "I am transferring your call", or has said "Thank you for calling Airtel" as a goodbye, or the caller clearly said goodbye.
+Answer yes if the assistant has said "I am transferring your call", or has said "Thank you for calling Airtel" as a goodbye, or the same in Hindi ("transfer कर रही हूँ", "call करने के लिए धन्यवाद"), or the caller clearly said goodbye.
 An offer such as "Would you like me to connect you to a human specialist?" is a question, not a transfer: answer no.
 Answer no if the caller is trying a fix, looking for a number, waiting for a tool, or has been asked a question that is not answered yet."""
 
@@ -50,16 +50,15 @@ def payload(e, broken):
                 "tools_config": {
                     "input": {"provider": "plivo", "format": "wav"},
                     "output": {"provider": "plivo", "format": "wav"},
-                    "transcriber": {"provider": "deepgram", "model": "flux-general-en", "language": "en",
+                    # Nova-3 Hindi mode follows Hindi, English and a mix of both, and runs on Bolna's India servers.
+                    "transcriber": {"provider": "deepgram", "model": "nova-3", "language": "multi-hi",
                                     "stream": True, "encoding": "linear16", "sampling_rate": 16000,
-                                    "endpointing": 450,
-                                    # Flux decides turn ends itself; patient settings so dictated numbers are not cut.
-                                    "eot_threshold": 0.8, "eot_timeout_ms": 2000, "keywords": "Airtel,Xstream Fiber,broadband,router",
-                                    # If Flux cannot connect, the call moves on instead of dropping.
+                                    "endpointing": 450, "keywords": "Airtel,Xstream Fiber,broadband,router",
+                                    # If it cannot connect, the call moves on instead of dropping.
                                     "fallbacks": [
-                                        {"provider": "deepgram", "model": "nova-3", "language": "en", "endpointing": 450,
+                                        {"provider": "soniox", "model": "stt-rt-v5", "language": "hi", "endpointing": 450,
                                          "stream": True, "encoding": "linear16", "sampling_rate": 16000},
-                                        {"provider": "azure", "model": "azure", "language": "en-IN", "endpointing": 450,
+                                        {"provider": "sarvam", "model": "saaras:v4", "language": "hi", "endpointing": 450,
                                          "stream": True, "encoding": "linear16", "sampling_rate": 16000}]},
                     "llm_agent": {"agent_type": "simple_llm_agent", "agent_flow_type": "streaming",
                                   "llm_config": {"provider": "azure", "family": "openai", "model": "azure/gpt-4.1",
