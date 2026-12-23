@@ -57,5 +57,14 @@
         "say": "Yes, connect me to a human please."
       }
     ]
+  },
+  "100": {
+    "title": "Connection check",
+    "steps": [
+      {
+        "when": "help you",
+        "say": "My internet is not working."
+      }
+    ]
   }
 }

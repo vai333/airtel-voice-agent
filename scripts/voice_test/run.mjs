@@ -14,7 +14,7 @@ b.onclick=async()=>{ const ctx=new AudioContext(); const mix=ctx.createGain();
  const bufs=await Promise.all(steps.map((s,k)=>fetch('/${id}_'+k+'.wav').then(r=>r.arrayBuffer()).then(x=>ctx.decodeAudioData(x))));
  navigator.mediaDevices.getUserMedia=async()=>{const d=ctx.createMediaStreamDestination();mix.connect(d);return d.stream};
  const call=new BolnaWebCall({sessionUrl:'/session',transcript:'final'}); const log=(t,d)=>result.events.push([Date.now(),t,d]);
- call.on('call-start',()=>{log('start');setTimeout(()=>{log('cap','52s cost cap');call.stop()},52000)}); call.on('error',e=>{log('error',e.code+': '+e.message);result.done=true});
+ call.on('call-start',()=>{log('start');setTimeout(()=>{log('cap','cost cap');call.stop()},${Number(process.env.CAP || 52000)})}); call.on('error',e=>{log('error',e.code+': '+e.message);result.done=true});
  call.on('volume-level',v=>{if(v>=0.02)heard=true;quiet=v<0.02?quiet+1:0});
  call.on('call-end',e=>{log('end',e.reason);result.reason=e.reason;result.lines=call.getTranscript();result.done=true});
  window.stopCall=()=>call.stop();
