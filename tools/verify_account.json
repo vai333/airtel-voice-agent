@@ -1,7 +1,7 @@
 {
   "name": "verify_account",
   "description": "Call this FIRST, as soon as the caller has given a mobile number and the last 4 digits of the account number. It checks whether the number is valid, so never reject a number yourself. Returns verification status, data left and pincode. If verified is false, ask for the last 4 digits again one time only.",
-  "pre_call_message": "Thank you. One moment while I check your account.",
+  "pre_call_message": "Thank you. Checking your account.",
   "parameters": {
     "type": "object",
     "properties": {

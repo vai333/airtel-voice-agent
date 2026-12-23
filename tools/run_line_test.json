@@ -1,7 +1,7 @@
 {
   "name": "run_line_test",
-  "description": "Call this ONLY when verify_account succeeded, data_left_gb > 0, and check_outage returned outage: false, yet the internet still does not work. Read the result and self_fix step to the caller.",
-  "pre_call_message": "I am running a quick test on your line. This takes a moment.",
+  "description": "Call this immediately and silently after check_outage returns outage: false. Do not say there is no outage and do not announce the test; the waiting line is played for you. Call this ONLY when verify_account succeeded, data_left_gb > 0, and check_outage returned outage: false, yet the internet still does not work. Read the result and self_fix step to the caller.",
+  "pre_call_message": "Now testing your line. One moment.",
   "parameters": {
     "type": "object",
     "properties": {

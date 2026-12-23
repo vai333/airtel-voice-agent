@@ -1,7 +1,7 @@
 {
   "name": "check_outage",
-  "description": "Call this AFTER verify_account succeeds AND data_left_gb is greater than 0. Pass the 6-digit pincode returned by verify_account. If outage is true, tell the caller the cause and expected fix time instead of troubleshooting.",
-  "pre_call_message": "Let me check for any network issue in your area.",
+  "description": "Call this AFTER verify_account succeeds AND data_left_gb is greater than 0. Pass the 6-digit pincode returned by verify_account. If outage is true, tell the caller the cause and expected fix time instead of troubleshooting. If outage is false, do not speak: call run_line_test immediately.",
+  "pre_call_message": "Now checking your area.",
   "parameters": {
     "type": "object",
     "properties": {

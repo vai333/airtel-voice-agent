@@ -57,12 +57,13 @@ def payload(e, broken):
                                     "eot_threshold": 0.8, "eot_timeout_ms": 2000, "keywords": "Airtel,Xstream Fiber,broadband,router",
                                     # If Flux cannot connect, the call moves on instead of dropping.
                                     "fallbacks": [
-                                        {"provider": "deepgram", "model": "nova-3", "language": "en", "endpointing": 600,
+                                        {"provider": "deepgram", "model": "nova-3", "language": "en", "endpointing": 450,
                                          "stream": True, "encoding": "linear16", "sampling_rate": 16000},
                                         {"provider": "azure", "model": "azure", "language": "en-IN", "endpointing": 450,
                                          "stream": True, "encoding": "linear16", "sampling_rate": 16000}]},
                     "llm_agent": {"agent_type": "simple_llm_agent", "agent_flow_type": "streaming",
-                                  "llm_config": {"provider": "openai", "family": "openai", "model": "gpt-4.1",
+                                  "llm_config": {"provider": "azure", "family": "openai", "model": "azure/gpt-4.1",
+                                                 "fallbacks": [{"provider": "openai", "model": "gpt-4.1"}],
                                                  "agent_flow_type": "streaming", "temperature": 0.1,
                                                  "max_tokens": 220, "request_json": False}},
                     "synthesizer": {"provider": "elevenlabs", "stream": True, "caching": True,
